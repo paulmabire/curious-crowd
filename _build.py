@@ -171,7 +171,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <div class="hero-grid">
     <div>
       <h1 class="h1">Les <span class="blue">coulisses</span> des métiers et de l’actualité, racontées par <span class="hl">ceux qui les font.</span></h1>
-      <p class="lead" style="margin-top:28px">Un verre avec un reporter de guerre, un médaillé olympique ou un DJ international. Ils racontent les coulisses de leur métier, vous posez vos questions.</p>
+      <p class="lead" style="margin-top:28px">Un verre avec une reporter de guerre, une spécialiste de la famille royale ou un producteur de cinéma. Ils racontent les coulisses de leur métier, vous posez vos questions.</p>
       <div class="ctas"><a class="btn" href="{CTA_URL}">{CTA_HERO}</a><a class="link" href="rencontres.html">Voir toutes nos rencontres →</a></div>
     </div>
     <img class="photo" src="img/home-hero.jpg" alt="Une soirée The Curious Crowd" style="object-position:22% center">
