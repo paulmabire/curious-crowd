@@ -200,3 +200,6 @@ textarea{min-height:140px;resize:vertical}
 .person h3{font-size:22px;letter-spacing:-.02em;margin:4px 0 6px}
 .person p:last-child{color:var(--gris);font-size:15px}
 @media (min-width:700px){.team-row{grid-template-columns:repeat(3,1fr)}.host{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:48px;align-items:center}}
+
+/* Le surlignage ne recouvre plus la ligne du dessus */
+.h1:has(.hl),.h2:has(.hl){line-height:1.22}
