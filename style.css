@@ -174,7 +174,7 @@ textarea{min-height:140px;resize:vertical}
 @media (max-width:899px){.hide-m{display:none}}
 
 /* Alerte par email (dans la carte sombre) */
-#inscription,#equipe,#format,#concept{scroll-margin-top:84px}
+#inscription,#journaliste,#format,#concept{scroll-margin-top:84px}
 .signup{margin-top:10px}
 .signup form{gap:10px}
 .signup-row{display:flex;flex-wrap:wrap;gap:10px}
@@ -190,16 +190,11 @@ textarea{min-height:140px;resize:vertical}
 .follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--encre)}
 .follow .h3{max-width:640px}
 
-/* Équipe */
-.team{display:grid;gap:40px;margin-top:56px}
-.host{background:var(--ciel)}
+/* Journaliste */
+.host{background:var(--ciel);margin-top:56px}
 .host .photo{aspect-ratio:1;max-height:360px}
 .host-vide{display:flex;align-items:center;justify-content:center;background:#fff;color:var(--gris);font-size:14px;font-weight:600;text-align:center;padding:24px}
-.team-row{display:grid;gap:32px 24px}
-.person .photo{aspect-ratio:1;object-position:center top;margin-bottom:16px}
-.person h3{font-size:22px;letter-spacing:-.02em;margin:4px 0 6px}
-.person p:last-child{color:var(--gris);font-size:15px}
-@media (min-width:700px){.team-row{grid-template-columns:repeat(3,1fr)}.host{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:48px;align-items:center}}
+@media (min-width:700px){.host{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:48px;align-items:center}}
 
 /* Le surlignage ne recouvre plus la ligne du dessus */
 .h1:has(.hl),.h2:has(.hl){line-height:1.22}

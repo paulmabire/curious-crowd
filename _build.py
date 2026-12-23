@@ -35,17 +35,9 @@ CSS_V = hashlib.md5(open("style.css","rb").read()).hexdigest()[:8]
 INSTAGRAM = "https://www.instagram.com/thecuriouscrowd_paris/"
 INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@thecuriouscrowd_paris</a>'
 
-# Équipe, affichée sur l'accueil. photo=None : emplacement en attente de la photo.
+# Journaliste qui anime, présenté sur l'accueil. photo=None : emplacement en attente de la photo.
 ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo="equipe-yoann",
                  bio="Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
-EQUIPE = [
-    dict(nom="Robin Carel", role="Contenu", photo="equipe-robin",
-         bio="Ancien journaliste chez LCI et BFM, fondateur du média L’Informateur. Passionné d’investigation et de politique."),
-    dict(nom="Boris Chédin", role="Intervenants", photo="equipe-boris",
-         bio="Cofondateur d’un cabinet de conseil en finance. Passionné d’automobile et d’actualité économique."),
-    dict(nom="Paul Mabire", role="Organisation", photo="equipe-paul",
-         bio="VP Sales dans la tech. Passionné d’agriculture et de lecture."),
-]
 
 # Boutons principaux : réservation s'il y a une rencontre à venir, alerte par email sinon
 CTA_URL = "rencontres.html" if EVENTS else "#inscription"
@@ -53,7 +45,7 @@ CTA = "Réserver ma place" if EVENTS else "Prévenez-moi"
 CTA_HERO = "Voir nos prochaines rencontres" if EVENTS else "Prévenez-moi de la prochaine"
 
 NAV = [("rencontres.html", "Rencontres"),
-       ("index.html#concept", "Concept"), ("index.html#equipe", "L’équipe")]
+       ("index.html#concept", "Concept"), ("index.html#journaliste", "Le journaliste")]
 # Pages qui portent le formulaire d'alerte ; les autres renvoient vers l'agenda
 AVEC_INSCRIPTION = ("index.html", "rencontres.html")
 
@@ -163,9 +155,6 @@ def alert_card():
   {signup_form()}</div>
 </article>"""
 
-def person(p):
-    return f"""<article class="person"><img class="photo" src="img/{p['photo']}.jpg" alt="Portrait de {p['nom']}" loading="lazy"><p class="label">{p['role']}</p><h3>{p['nom']}</h3><p>{p['bio']}</p></article>"""
-
 def host(p):
     photo = (f'<img class="photo" src="img/{p["photo"]}.jpg" alt="Portrait de {p["nom"]}" loading="lazy">' if p["photo"]
              else f'<div class="photo host-vide" role="img" aria-label="Photo de {p["nom"]} à venir">Photo de {p["nom"].split()[0]} à venir</div>')
@@ -210,9 +199,9 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   </div>
 </div></section>
 
-<section id="equipe" style="background:#fff"><div class="wrap">
-  <h2 class="h2">Celles et ceux qui préparent <span class="hl">vos soirées.</span></h2>
-  <div class="team">{host(ANIMATEUR)}<div class="team-row">{"".join(person(p) for p in EQUIPE)}</div></div>
+<section id="journaliste" style="background:#fff"><div class="wrap">
+  <h2 class="h2">Un journaliste prépare <span class="hl">chaque soirée.</span></h2>
+  {host(ANIMATEUR)}
 </div></section>
 
 <section style="background:var(--miel)"><div class="wrap">
