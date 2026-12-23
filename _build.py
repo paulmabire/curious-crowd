@@ -208,12 +208,12 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
 
 <section style="background:var(--miel)"><div class="wrap">
   <h2 class="h2">Venir écouter ou venir raconter : <span class="hl hl--blanc">à chacun son rendez-vous.</span></h2>
-  <div class="cols cols-2" style="margin-top:56px">
+  <div class="cols cols-2 duo" style="margin-top:56px">
     <div class="card"><img class="photo" src="img/home-participants.jpg" alt="Des participants qui échangent en souriant" style="height:220px"><p class="label">Pour les participants</p><h3 class="h3">Venez avec votre curiosité, repartez avec une histoire à raconter.</h3>
-      <div>{row("20 € la soirée","1 verre de votre choix offert.")}{row("20 à 40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
+      <div class="rows">{row("20 € la soirée","1 verre de votre choix offert.")}{row("20 à 40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
       <div><a class="btn full-m" href="{CTA_URL}">{CTA_HERO}</a></div></div>
     <div class="card card--dark"><img class="photo" src="img/home-coulisses.jpg" alt="Une intervenante au micro face au public" style="height:220px"><p class="label">Pour les intervenants</p><h3 class="h3">Un métier que personne n’imagine vraiment ? Racontez&#8209;le.</h3>
-      <div>{row("Une discussion, pas un discours","Pas de slides : vos anecdotes et les questions du public.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","20 à 40 personnes venues pour votre sujet.")}</div>
+      <div class="rows">{row("Une discussion, pas un discours","Pas de slides, seulement vos anecdotes.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","20 à 40 personnes venues pour votre sujet.")}</div>
       <div><a class="btn btn--light full-m" href="intervenant.html">Proposer mon sujet</a></div></div>
   </div>
 </div></section>

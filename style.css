@@ -63,6 +63,9 @@ section{position:relative;padding:clamp(64px,8vw,120px) 0;overflow:hidden}
 .row{border-top:1px solid var(--encre);padding-top:16px}
 .row h4{font-size:20px;font-weight:700;letter-spacing:-.01em}
 .row p{color:var(--gris);font-size:15px}
+.rows .row+.row{margin-top:20px}
+/* Deux cartes côte à côte : titres, lignes et boutons à la même hauteur */
+@media (min-width:900px){.duo{row-gap:0}.duo .card{display:grid;grid-template-rows:subgrid;grid-row:span 7;row-gap:24px}.duo .rows{display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:20px}.duo .rows .row+.row{margin-top:0}}
 
 /* Orbe */
 .orb{position:absolute;border-radius:50%;background:var(--lime);filter:blur(90px);opacity:.9;pointer-events:none;z-index:0}
