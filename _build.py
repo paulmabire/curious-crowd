@@ -227,7 +227,10 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <div class="cols cols-3">
     {row("Venez en solo","Pas besoin de connaître quelqu’un. À 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
-  <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
+  <div class="follow">
+    <div class="follow-texte"><p class="label">@thecuriouscrowd_paris</p><p class="h2">La soirée continue sur Instagram.</p><p>Les visages, les meilleurs extraits et l’annonce de la prochaine rencontre.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
+    <a class="follow-photos" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="img/evt-conflit.jpg" alt="" loading="lazy"><img src="img/home-installation.jpg" alt="" loading="lazy"><img src="img/evt-royales.jpg" alt="" loading="lazy"></a>
+  </div>
 </div></section>
 """)
 

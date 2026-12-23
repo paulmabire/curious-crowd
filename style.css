@@ -189,8 +189,20 @@ textarea{min-height:140px;resize:vertical}
 .insta:hover{text-decoration:underline;text-underline-offset:4px}
 .btn--icone{gap:10px}
 .menu .insta{margin-top:16px}
-.follow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--encre)}
-.follow .h3{max-width:640px}
+.follow{display:grid;gap:40px;align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(32px,5vw,64px) clamp(24px,5vw,64px);background:var(--ciel);border-radius:var(--r-card);overflow:hidden}
+.follow-texte{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.follow-texte p:not([class]){max-width:400px}
+.follow-texte .label{text-transform:none;letter-spacing:0;font-size:14px}
+.follow-texte .btn{margin-top:12px}
+.follow-photos{display:flex;justify-content:center}
+.follow-photos img{width:38%;max-width:240px;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff;border-radius:12px;box-shadow:0 12px 32px rgba(38,32,27,.18);transition:transform .25s}
+.follow-photos img:nth-child(1){transform:rotate(-7deg) translateY(10px)}
+.follow-photos img:nth-child(2){margin:0 -7%;z-index:1;transform:translateY(-8px)}
+.follow-photos img:nth-child(3){transform:rotate(7deg) translateY(10px)}
+.follow-photos:hover img:nth-child(1){transform:rotate(-10deg) translate(-8px,6px)}
+.follow-photos:hover img:nth-child(3){transform:rotate(10deg) translate(8px,6px)}
+@media (min-width:900px){.follow{grid-template-columns:1fr 1.15fr}}
+@media (prefers-reduced-motion:reduce){.follow-photos img{transition:none}}
 
 .teaser-suite{margin-top:24px;text-align:right}
 
