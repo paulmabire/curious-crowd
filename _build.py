@@ -38,7 +38,7 @@ INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener
 
 # Journaliste qui anime, présenté sur l'accueil. photo=None : emplacement en attente de la photo.
 ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo="equipe-yoann",
-                 bio="Diplômé du CELSA en journalisme, il a débuté à Europe 1, puis a été rédacteur en chef pour TF1 et France Inter (« Les affaires reprennent »). Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
+                 bio="Diplômé du CELSA en journalisme, il a débuté à Europe 1, puis a été rédacteur en chef pour TF1 et France Inter. Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
 
 # Boutons principaux : réservation s'il y a une rencontre à venir, alerte par email sinon
 CTA_URL = "rencontres.html" if EVENTS else "#inscription"
