@@ -178,17 +178,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <div class="infos"><span>1 soir de semaine</span><span>1 bar à Paris</span><span>40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span></div>
 </div></section>
 {home_teaser}
-<section id="concept" style="background:var(--ciel)"><div class="wrap stack">
-  <div class="cols cols-2" style="gap:48px 96px">
-    <h2 class="h2">Des échanges de qualité dans des lieux qui ont du <span class="blue">caractère</span>.</h2>
-    <div class="stack"><p>The Curious Crowd organise des échanges autour d’un verre en petit comité, dans des bars ou des hôtels parisiens. Un intervenant partage ce qu’il sait d’un sujet précis, dans une ambiance détendue.</p></div>
-  </div>
-  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:56px">
-    <img class="photo hide-m" src="img/home-lieu-1.jpg" alt="Un bar parisien qui a du caractère" style="height:420px"><img class="photo" src="img/home-lieu-2.jpg" alt="Une intervenante au micro, ardoise du bar en arrière-plan" style="height:420px;grid-column:span 1">
-  </div>
-</div></section>
-
-<section id="format"><div class="wrap">
+<section id="concept" style="background:var(--ciel)"><div class="wrap">
   <h2 class="h2">Une soirée, un intervenant, <span class="hl">des coulisses.</span></h2>
   <div class="cols cols-3" style="margin-top:56px">
     <div class="step"><img class="photo step-photo" src="img/home-installation.jpg" alt="Des participants discutent autour d’un verre"><strong>19h45 <span class="step-title">Installation</span></strong><p>On prend un verre, on s’installe, les conversations commencent.</p></div>
