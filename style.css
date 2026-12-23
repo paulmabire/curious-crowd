@@ -80,9 +80,6 @@ section>.wrap{position:relative;z-index:1}
 .infos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;border-top:1px solid var(--encre);margin-top:48px;padding-top:22px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 
 /* Chiffres / programme */
-.kpi{border-top:1px solid var(--encre);padding-top:16px}
-.kpi strong{display:block;font-size:clamp(40px,4vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
-.kpi span{color:var(--gris)}
 .step{border-top:2px solid var(--encre);padding-top:16px}
 .step strong{display:block;font-size:28px;font-weight:700;letter-spacing:-.02em}
 .step p{color:var(--gris);font-size:15px}

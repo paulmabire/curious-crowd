@@ -176,26 +176,23 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     </div>
     <img class="photo" src="img/home-hero.jpg" alt="Une soirée The Curious Crowd" style="object-position:22% center">
   </div>
-  <div class="infos"><span>1 soir de semaine</span><span>1 bar dans Paris</span><span>40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span><span>Paris</span></div>
+  <div class="infos"><span>1 soir de semaine</span><span>1 bar à Paris</span><span>40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span></div>
 </div></section>
 {home_teaser}
 <section id="concept" style="background:var(--ciel)"><div class="wrap stack">
   <div class="cols cols-2" style="gap:48px 96px">
     <h2 class="h2">Des échanges de qualité dans des lieux qui ont du <span class="blue">caractère</span>.</h2>
-    <div class="stack"><p>The Curious Crowd organise des échanges autour d’un verre en petit comité dans des bars ou des hôtels parisiens. Un intervenant partage ce qu’il sait d’un sujet précis, dans une ambiance où chacun peut poser ses questions quand il veut.</p></div>
+    <div class="stack"><p>The Curious Crowd organise des échanges autour d’un verre en petit comité, dans des bars ou des hôtels parisiens. Un intervenant partage ce qu’il sait d’un sujet précis, dans une ambiance détendue.</p></div>
   </div>
   <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:56px">
     <img class="photo hide-m" src="img/home-lieu-1.jpg" alt="Un bar parisien qui a du caractère" style="height:420px"><img class="photo" src="img/home-lieu-2.jpg" alt="Une intervenante au micro, ardoise du bar en arrière-plan" style="height:420px;grid-column:span 1">
-  </div>
-  <div class="cols cols-3" style="margin-top:56px">
-    <div class="kpi"><strong>1</strong><span>soir de semaine</span></div><div class="kpi"><strong>20–40</strong><span>participants</span></div><div class="kpi"><strong>1</strong><span>verre de votre choix offert</span></div>
   </div>
 </div></section>
 
 <section id="format"><div class="wrap">
   <h2 class="h2">Une soirée, un intervenant, <span class="hl">des coulisses.</span></h2>
   <div class="cols cols-3" style="margin-top:56px">
-    <div class="step"><img class="photo step-photo" src="img/home-installation.jpg" alt="Des participants discutent autour d’un verre"><strong>19h45 <span class="step-title">Installation</span></strong><p>Votre premier verre est offert. Les conversations commencent.</p></div>
+    <div class="step"><img class="photo step-photo" src="img/home-installation.jpg" alt="Des participants discutent autour d’un verre"><strong>19h45 <span class="step-title">Installation</span></strong><p>On prend un verre, on s’installe, les conversations commencent.</p></div>
     <div class="step"><img class="photo step-photo" src="img/home-coulisses.jpg" alt="L’intervenante répond aux questions au micro"><strong>20h15 <span class="step-title">Coulisses</span></strong><p>Récits, anecdotes, questions : tout le monde est libre d’interagir.</p></div>
     <div class="step"><img class="photo step-photo" src="img/home-prolongation.jpg" alt="Des participants discutent après la rencontre"><strong>21h30 <span class="step-title">Prolongation</span></strong><p>Au comptoir, avec l’invité et toute la salle.</p></div>
   </div>
@@ -210,22 +207,19 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <h2 class="h2">Venir écouter ou venir raconter : <span class="hl hl--blanc">à chacun son rendez-vous.</span></h2>
   <div class="cols cols-2 duo" style="margin-top:56px">
     <div class="card"><img class="photo" src="img/home-participants.jpg" alt="Des participants qui échangent en souriant" style="height:220px"><p class="label">Pour les participants</p><h3 class="h3">Venez avec votre curiosité, repartez avec une histoire à raconter.</h3>
-      <div class="rows">{row("20 € la soirée","1 verre de votre choix offert.")}{row("40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
+      <div class="rows">{row("Venez en solo","Pas besoin de connaître quelqu’un, on se parle vite.")}{row("Posez la question qui vous brûle","Quand vous voulez, au micro ou au comptoir.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
       <div><a class="btn full-m" href="{CTA_URL}">{CTA_HERO}</a></div></div>
     <div class="card card--dark"><img class="photo" src="img/home-coulisses.jpg" alt="Une intervenante au micro face au public" style="height:220px"><p class="label">Pour les intervenants</p><h3 class="h3">Un métier que personne n’imagine vraiment ? Racontez&#8209;le.</h3>
-      <div class="rows">{row("Une discussion, pas un discours","Pas de slides, seulement vos anecdotes.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","40 personnes venues pour votre sujet.")}</div>
+      <div class="rows">{row("Une discussion, pas un discours","Pas de slides, seulement vos anecdotes.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","Des personnes venues pour votre sujet.")}</div>
       <div><a class="btn btn--light full-m" href="intervenant.html">Proposer mon sujet</a></div></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <h2 class="h2">On vient pour le sujet, on reste <span class="hl">pour la discussion.</span></h2>
-  <div class="carousel" style="margin:56px 0">
+  <div class="carousel" style="margin-top:56px">
     <div class="carousel-track"><img class="photo" src="img/carrousel-1.jpg" alt="Le public écoute l’intervenante" loading="lazy"><img class="photo" src="img/carrousel-2.jpg" alt="Des participants discutent après la rencontre" loading="lazy"><img class="photo" src="img/carrousel-3.jpg" alt="Un habitué à quatre pattes" loading="lazy"><img class="photo" src="img/carrousel-4.jpg" alt="Des participants qui échangent en souriant" loading="lazy"><img class="photo" src="img/carrousel-5.jpg" alt="Un verre entre participants" loading="lazy"><img class="photo" src="img/carrousel-6.jpg" alt="La salle pleine pendant la rencontre" loading="lazy"></div>
     <div class="carousel-nav"><button class="carousel-btn" data-dir="-1" aria-label="Photo précédente">←</button><button class="carousel-btn" data-dir="1" aria-label="Photo suivante">→</button></div>
-  </div>
-  <div class="cols cols-3">
-    {row("Venez en solo","Pas besoin de connaître quelqu’un. À 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
   <div class="follow">
     <div class="follow-texte"><p class="label">@thecuriouscrowd_paris</p><p class="h2">La soirée continue sur Instagram.</p><p>Les visages, les meilleurs extraits et l’annonce de la prochaine rencontre.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
