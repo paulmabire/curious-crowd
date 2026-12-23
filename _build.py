@@ -32,10 +32,33 @@ def row(t, d): return f'<div class="row"><h4>{t}</h4><p>{d}</p></div>'
 import hashlib
 CSS_V = hashlib.md5(open("style.css","rb").read()).hexdigest()[:8]
 
+INSTAGRAM = "https://www.instagram.com/thecuriouscrowd_paris/"
+INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@thecuriouscrowd_paris</a>'
+
+# Équipe, affichée sur l'accueil. photo=None : emplacement en attente de la photo.
+ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo=None,
+                 bio="Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
+EQUIPE = [
+    dict(nom="Robin Carel", role="Contenu", photo="equipe-robin",
+         bio="Ancien journaliste chez LCI et BFM, fondateur du média L’Informateur. Passionné d’investigation et de politique."),
+    dict(nom="Boris Chédin", role="Intervenants", photo="equipe-boris",
+         bio="Cofondateur d’un cabinet de conseil en finance. Passionné d’automobile et d’actualité économique."),
+    dict(nom="Paul Mabire", role="Organisation", photo="equipe-paul",
+         bio="VP Sales dans la tech. Passionné d’agriculture et de lecture."),
+]
+
+# Boutons principaux : réservation s'il y a une rencontre à venir, alerte par email sinon
+CTA_URL = "rencontres.html" if EVENTS else "#inscription"
+CTA = "Réserver ma place" if EVENTS else "Prévenez-moi"
+CTA_HERO = "Voir nos prochaines rencontres" if EVENTS else "Prévenez-moi de la prochaine"
+
 NAV = [("rencontres.html", "Rencontres"),
-       ("index.html#concept", "Concept"), ("lieu-partenaire.html", "Lieux partenaires")]
+       ("index.html#concept", "Concept"), ("index.html#equipe", "L’équipe")]
+# Pages qui portent le formulaire d'alerte ; les autres renvoient vers l'agenda
+AVEC_INSCRIPTION = ("index.html", "rencontres.html")
 
 def page(file, title, desc, body):
+    cta_url = CTA_URL if EVENTS or file in AVEC_INSCRIPTION else "rencontres.html#inscription"
     cur = lambda h: ' aria-current="page"' if h == file else ''
     nav_links = "".join(f'<li><a href="{h}"{cur(h)}>{l}</a></li>' for h, l in NAV)
     menu_links = "\n    ".join(f'<a class="m" href="{h}"{cur(h)}>{l}</a>' for h, l in NAV + [("intervenant.html", "Proposer un sujet")])
@@ -67,13 +90,14 @@ def page(file, title, desc, body):
   <div class="wrap">
     <a class="logo" href="index.html">The <b>Curious</b> Crowd</a>
     <ul>{nav_links}</ul>
-    <a class="btn" href="rencontres.html">Réserver ma place</a>
+    <a class="btn" href="{cta_url}">{CTA}</a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <nav class="menu" aria-label="Menu mobile">
     {menu_links}
     <img class="photo" src="img/discussion.jpg" alt="" style="height:180px;margin-top:24px">
-    <a class="btn" href="rencontres.html">Réserver ma place</a>
+    <a class="btn" href="{cta_url}">{CTA}</a>
+    {INSTA_LINK}
     <a class="link--muted" href="mailto:{EMAIL}">{EMAIL}</a>
   </nav>
 </header>
@@ -83,6 +107,7 @@ def page(file, title, desc, body):
 <footer class="footer">
   <div class="wrap">
     <a class="logo" href="index.html">The <b>Curious</b> Crowd</a>
+    {INSTA_LINK}
     <small>© 2026 The Curious Crowd · Rencontres en petit comité · Paris · <a href="mentions-legales.html">Mentions légales</a></small>
   </div>
 </footer>
@@ -117,20 +142,36 @@ def form(title, subject, fields, cta):
 <div><button class="btn full-m" type="submit">{cta}</button><p class="note" style="margin-top:12px">On vous répond sous 48 h.</p></div>
 </form><div class="sent" hidden><h3 class="h3"><span class="hl">Merci !</span></h3><p>Votre message est bien parti à l’équipe. On vous répond sous 48 h.</p></div></div>"""
 
-def teaser_card(home=False):
-    if home:
-        action = '<a class="btn btn--lime" href="rencontres.html">Voir l’agenda</a>'
-    else:
-        action = f'<span>Pour connaître la date en avant-première, écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a></span>'
-    t = TEASER
-    return f"""<article class="next">
+def signup_form():
+    """Alerte par email : chaque adresse arrive sur EMAIL via FormSubmit."""
+    return f"""<div class="signup"><form action="{FORM}" method="POST">
+<input type="hidden" name="_subject" value="Nouvelle inscription : prochaines rencontres"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none">
+<label for="alerte-email">Votre email</label>
+<div class="signup-row"><input id="alerte-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required><button class="btn btn--lime" type="submit">Prévenez-moi</button></div>
+<p class="note">Un email à l’ouverture des réservations, rien d’autre. Désinscription sur simple demande.</p>
+</form><div class="sent" hidden><p class="h3">C’est noté !</p><p>Vous serez parmi les premières personnes prévenues. D’ici là, les coulisses sont sur Instagram.</p>{INSTA_LINK}</div></div>"""
+
+def alert_card():
+    """Carte sombre : teaser s'il y en a un, sinon simple invitation à s'inscrire."""
+    t = TEASER if TEASER and not EVENTS else dict(label="Prochaines rencontres", img="home-salle", title="Soyez au courant avant tout le monde.",
+        desc="Laissez votre email : vous recevrez le sujet, la date et le lien de réservation.", note="")
+    note = f'<p class="next-meta"><strong>{t["note"]}</strong></p>' if t["note"] else ""
+    return f"""<article class="next" id="inscription">
   <img src="img/{t['img']}.jpg" alt="Une rencontre The Curious Crowd dans un bar parisien">
   <div class="next-body"><p class="label">{t['label']}</p><h2 class="h3">{t['title']}</h2>
-  <p class="next-meta">{t['desc']}</p><p class="next-meta"><strong>{t['note']}</strong></p>
-  <div class="next-actions">{action}</div></div>
+  <p class="next-meta">{t['desc']}</p>{note}
+  {signup_form()}</div>
 </article>"""
 
-home_teaser = f'<section class="teaser"><div class="wrap">{teaser_card(home=True)}</div></section>' if TEASER and not EVENTS else ""
+def person(p):
+    return f"""<article class="person"><img class="photo" src="img/{p['photo']}.jpg" alt="Portrait de {p['nom']}" loading="lazy"><p class="label">{p['role']}</p><h3>{p['nom']}</h3><p>{p['bio']}</p></article>"""
+
+def host(p):
+    photo = (f'<img class="photo" src="img/{p["photo"]}.jpg" alt="Portrait de {p["nom"]}" loading="lazy">' if p["photo"]
+             else f'<div class="photo host-vide" role="img" aria-label="Photo de {p["nom"]} à venir">Photo de {p["nom"].split()[0]} à venir</div>')
+    return f"""<article class="card host">{photo}<div class="stack"><p class="label">{p['role']}</p><h3 class="h3">{p['nom']}</h3><p>{p['bio']}</p></div></article>"""
+
+home_teaser = f'<section class="teaser"><div class="wrap">{alert_card()}</div></section>'
 
 # ---------- Accueil ----------
 page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées par ceux qui les font",
@@ -140,7 +181,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     <div>
       <h1 class="h1">Les <span class="blue">coulisses</span> des métiers et de l’actualité, racontées par <span class="hl">ceux qui les font.</span></h1>
       <p class="lead" style="margin-top:28px">Un verre avec un reporter de guerre, un médaillé olympique ou un DJ international. Ils racontent les coulisses de leur métier, vous posez vos questions.</p>
-      <div class="ctas"><a class="btn" href="rencontres.html">Voir nos prochaines rencontres</a><a class="link" href="lieu-partenaire.html">Devenir lieu partenaire →</a></div>
+      <div class="ctas"><a class="btn" href="{CTA_URL}">{CTA_HERO}</a><a class="link" href="#format">Comment ça se passe →</a></div>
     </div>
     <img class="photo" src="img/home-hero.jpg" alt="Une soirée The Curious Crowd" style="object-position:22% center">
   </div>
@@ -169,32 +210,33 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   </div>
 </div></section>
 
+<section id="equipe" style="background:#fff"><div class="wrap">
+  <h2 class="h2">Celles et ceux qui préparent <span class="hl">vos soirées.</span></h2>
+  <div class="team">{host(ANIMATEUR)}<div class="team-row">{"".join(person(p) for p in EQUIPE)}</div></div>
+</div></section>
+
 <section style="background:var(--miel)"><div class="wrap">
-  <h2 class="h2">Participants, intervenants ou propriétaires de lieux : <span class="hl hl--blanc">à chacun son rendez-vous.</span></h2>
+  <h2 class="h2">Venir écouter ou venir raconter : <span class="hl hl--blanc">à chacun son rendez-vous.</span></h2>
   <div class="cols cols-2" style="margin-top:56px">
     <div class="card"><img class="photo" src="img/home-participants.jpg" alt="Des participants qui échangent en souriant" style="height:220px"><p class="label">Pour les participants</p><h3 class="h3">Venez avec votre curiosité, repartez avec une histoire à raconter.</h3>
       <div>{row("20 € la soirée","1 verre de votre choix offert.")}{row("20 à 40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
-      <div><a class="btn full-m" href="rencontres.html">Réserver ma place</a></div></div>
-    <div class="card card--dark"><img class="photo" src="img/home-salle.jpg" alt="Un bar parisien plein pour une rencontre" style="height:220px"><p class="label">Pour les bars et les hôtels</p><h3 class="h3">Un soir calme ? Faites salle comble.</h3>
-      <div>{row("Du monde un soir creux","Un public assuré sur un créneau de faible affluence.")}{row("Du chiffre assuré","Au moins une consommation par personne, bien souvent plusieurs verres et de la restauration annexe.")}{row("De l’image","Une communauté fidèle et un positionnement culturel.")}{row("Du clé en main","Invités, contenu, animation et communication : nous nous chargeons de tout.")}</div>
-      <div><a class="btn btn--light full-m" href="lieu-partenaire.html">Devenir lieu partenaire</a></div></div>
-  </div>
-  <div class="card" style="margin-top:24px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between">
-    <div class="stack"><p class="label">Pour les intervenants</p><h3 class="h3">Vous êtes spécialiste d’un sujet ?<br>Une histoire à raconter ?<br>Un livre à promouvoir ?</h3></div>
-    <a class="btn full-m" href="intervenant.html">Contactez-nous</a>
+      <div><a class="btn full-m" href="{CTA_URL}">{CTA_HERO}</a></div></div>
+    <div class="card card--dark"><img class="photo" src="img/home-coulisses.jpg" alt="Une intervenante au micro face au public" style="height:220px"><p class="label">Pour les intervenants</p><h3 class="h3">Un métier que personne n’imagine vraiment ? Racontez-le.</h3>
+      <div>{row("Une discussion, pas un discours","Pas de slides : vos anecdotes et les questions du public.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","20 à 40 personnes venues pour votre sujet.")}</div>
+      <div><a class="btn btn--light full-m" href="intervenant.html">Proposer mon sujet</a></div></div>
   </div>
 </div></section>
 
-<section style="background:#fff"><div class="wrap">
-  <h2 class="h2">Construire une communauté autour des idées.</h2>
+<section><div class="wrap">
+  <h2 class="h2">On vient pour le sujet, on reste <span class="hl">pour la discussion.</span></h2>
   <div class="carousel" style="margin:56px 0">
     <div class="carousel-track"><img class="photo" src="img/carrousel-1.jpg" alt="Le public écoute l’intervenante" loading="lazy"><img class="photo" src="img/carrousel-2.jpg" alt="Des participants discutent après la rencontre" loading="lazy"><img class="photo" src="img/carrousel-3.jpg" alt="Un habitué à quatre pattes" loading="lazy"><img class="photo" src="img/carrousel-4.jpg" alt="Des participants qui échangent en souriant" loading="lazy"><img class="photo" src="img/carrousel-5.jpg" alt="Un verre entre participants" loading="lazy"><img class="photo" src="img/carrousel-6.jpg" alt="La salle pleine pendant la rencontre" loading="lazy"></div>
     <div class="carousel-nav"><button class="carousel-btn" data-dir="-1" aria-label="Photo précédente">←</button><button class="carousel-btn" data-dir="1" aria-label="Photo suivante">→</button></div>
   </div>
-  <div class="cols cols-2" style="gap:48px">
-    <div><h3 style="font-size:22px;margin-bottom:8px">Court terme</h3><div class="goal"><span>01</span>Lancer une programmation régulière à Paris</div><div class="goal"><span>02</span>Bâtir une communauté fidèle</div><div class="goal"><span>03</span>Installer une identité forte avec des partenaires locaux</div></div>
-    <div><h3 style="font-size:22px;margin-bottom:8px">Moyen terme</h3><div class="goal"><span>01</span>Développer des formats récurrents</div><div class="goal"><span>02</span>Nouer des partenariats culturels et médias</div><div class="goal"><span>03</span>Étendre le concept à d’autres villes</div></div>
+  <div class="cols cols-3">
+    {row("Venez en solo","La plupart des participants réservent une seule place. À 20 ou 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
+  <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Suivre sur Instagram</a></div>
 </div></section>
 
 <section class="contact"><div class="orb" style="width:400px;height:400px;right:-120px;top:-80px;opacity:.6"></div><div class="wrap">
@@ -220,19 +262,16 @@ def event_card(e, past=False):
   <img class="photo" src="img/{e['img']}.jpg" alt="{e['title']}">
 </article>"""
 
-if EVENTS:
-    upcoming = '<div class="stack" style="margin-top:56px">' + "".join(event_card(e) for e in EVENTS) + '</div>'
-elif TEASER:
-    upcoming = teaser_card()
-else:
-    upcoming = '<div class="card" style="margin-top:56px"><h3 class="h3">La prochaine rencontre arrive bientôt.</h3><p>Écrivez-nous à <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> pour être prévenu dès l’ouverture de la billetterie.</p></div>'
+agenda_lead = ("Choisissez votre rencontre, réservez votre place, et venez avec vos questions. Places limitées." if EVENTS
+               else "Le prochain rendez-vous se prépare. Les places sont limitées : laissez votre email pour réserver parmi les premiers.")
+upcoming = ('<div class="stack" style="margin-top:56px">' + "".join(event_card(e) for e in EVENTS) + '</div>' if EVENTS else "") + alert_card()
 
 past_shown = "".join(event_card(e, True) for e in PAST[:2])
 past_more = "".join(event_card(e, True) for e in PAST[2:])
 more_btn = (f'<div class="more-wrap"><button class="btn" type="button" id="more-past" aria-expanded="false" aria-controls="past-more">Voir toutes les rencontres passées</button></div>'
             f'<div class="stack" id="past-more" hidden>{past_more}</div>') if past_more else ""
 page("rencontres.html", "Rencontres — The Curious Crowd", "Les prochaines rencontres The Curious Crowd, et celles déjà passées : réservez votre place.", f"""
-<section id="prochaines"><div class="wrap stack">{head("Agenda","Les prochaines","rencontres.","Choisissez votre rencontre, réservez votre place, et venez avec vos questions. Places limitées.")}
+<section id="prochaines"><div class="wrap stack">{head("Agenda","Les prochaines","rencontres.",agenda_lead)}
 {upcoming}</div></section>
 
 <section id="passees" style="background:#fff"><div class="wrap">
@@ -240,15 +279,6 @@ page("rencontres.html", "Rencontres — The Curious Crowd", "Les prochaines renc
   <div class="stack" style="margin-top:56px">{past_shown}</div>
   {more_btn}
 </div></section>""")
-
-# ---------- Lieu partenaire ----------
-page("lieu-partenaire.html", "Devenir lieu partenaire — The Curious Crowd", "Accueillez nos soirées : 20 à 40 personnes un soir de semaine, on s’occupe de tout.", f"""
-<section><div class="wrap stack">{head("Lieux partenaires","Votre lieu,","notre scène.","Un soir de semaine, 20 à 40 personnes viennent écouter un intervenant… et consomment chez vous. Vous ouvrez vos portes, on s’occupe de tout le reste.")}
-<img class="photo banner" src="img/comptoir-rouge.jpg" alt="Un bar partenaire en soirée" style="margin-top:56px">
-<div class="cols cols-2" style="align-items:start">
-  <div class="card"><p class="label">Pourquoi nous accueillir</p><h2 class="h3">Vos soirs de semaine, en mieux.</h2><div>{row("Du monde un soir creux","20 à 40 personnes en semaine, à partir de 19h45.")}{row("Du chiffre assuré","Au moins une consommation par personne, bien souvent plusieurs verres et de la restauration annexe.")}{row("Une nouvelle clientèle","Une nouvelle clientèle qui découvre votre lieu… et y revient.")}{row("Du clé en main","Intervenant, billetterie, animation et communication : on gère tout.")}</div></div>
-  {form("Parlez-nous de votre lieu.","Nouveau lieu partenaire",[field("lieu","Nom du lieu","Ex. Café Lino"),field("adresse","Adresse","Rue et arrondissement"),field("capacite","Capacité assise","Ex. 40 places"),field("nom","Prénom et nom","Ex. Camille Martin"),field("email","Email","vous@exemple.fr",typ="email"),field("message","Un mot sur votre lieu (facultatif)","Ambiance, soirs calmes, disponibilités…",big=True,req=False)],"Proposer mon lieu")}
-</div></div></section>""")
 
 # ---------- Intervenant ----------
 page("intervenant.html", "Proposer un sujet — The Curious Crowd", "Racontez votre métier devant 20 à 40 personnes, autour d’un verre.", f"""
@@ -263,8 +293,8 @@ page("intervenant.html", "Proposer un sujet — The Curious Crowd", "Racontez vo
 page("merci.html", "Réservation confirmée — The Curious Crowd", "Merci pour votre réservation.", f"""
 <section><div class="wrap stack">{head("Réservation confirmée","C’est","réservé !","Merci ! Votre reçu vous a été envoyé par email. On a hâte de vous voir.")}
 <img class="photo banner" src="img/rires.jpg" alt="" style="margin-top:56px">
-<div class="card"><p class="label">Votre soirée</p><h2 class="h3">Le mercredi, à partir de 19h45.</h2><div>{row("Café Lino","81 bd de Charonne, 75011 Paris · Métro Alexandre Dumas")}{row("Votre billet","20 € · 1 verre de votre choix offert")}{row("Arrivée","Accueil dès 19h45 autour d’un verre, début de l’échange à 20h15.")}</div>
-<div class="ctas" style="margin-top:0"><a class="btn" href="rencontres.html">Voir les autres rencontres</a></div></div>
+<div class="card"><p class="label">Votre soirée</p><h2 class="h3">À très vite, autour d’un verre.</h2><div>{row("Le lieu et l’horaire","Nous vous les rappelons par email la veille.")}{row("Votre billet","20 € · 1 verre de votre choix offert")}{row("D’ici là","Suivez les coulisses de la préparation sur Instagram.")}</div>
+<div class="ctas" style="margin-top:0"><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Suivre sur Instagram</a><a class="link" href="rencontres.html">Voir les rencontres</a></div></div>
 </div></section>""")
 # ---------- Mentions légales ----------
 legal = "".join(f'<h3 style="font-size:20px;margin-top:8px">{h}</h3><p>{t}</p>' for h, t in [
@@ -291,4 +321,5 @@ REDIRECT = """<!doctype html>
 </html>
 """
 open("rencontres-passees.html", "w", encoding="utf-8").write(REDIRECT)
+open("lieu-partenaire.html", "w", encoding="utf-8").write(REDIRECT.replace("Rencontres —", "Accueil —").replace("www.thecuriouscrowd.fr/rencontres.html", "www.thecuriouscrowd.fr/").replace("rencontres.html#passees", "index.html").replace("Voir les rencontres", "Voir l’accueil"))
 print("ok")
