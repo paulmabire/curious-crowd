@@ -166,7 +166,7 @@ home_teaser = f'<section class="teaser"><div class="wrap">{alert_card()}<p class
 
 # ---------- Accueil ----------
 page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées par ceux qui les font",
-"Rencontres en petit comité dans des bars parisiens : un intervenant, 20 à 40 participants, 1 verre offert.", f"""
+"Rencontres en petit comité dans des bars parisiens : un intervenant, 40 participants, 1 verre offert.", f"""
 <section class="hero"><div class="orb" style="width:300px;height:300px;right:28%;top:120px"></div><div class="wrap">
   <div class="hero-grid">
     <div>
@@ -176,7 +176,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     </div>
     <img class="photo" src="img/home-hero.jpg" alt="Une soirée The Curious Crowd" style="object-position:22% center">
   </div>
-  <div class="infos"><span>1 soir de semaine</span><span>1 bar dans Paris</span><span>20 à 40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span><span>Paris</span></div>
+  <div class="infos"><span>1 soir de semaine</span><span>1 bar dans Paris</span><span>40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span><span>Paris</span></div>
 </div></section>
 {home_teaser}
 <section id="concept" style="background:var(--ciel)"><div class="wrap stack">
@@ -210,10 +210,10 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <h2 class="h2">Venir écouter ou venir raconter : <span class="hl hl--blanc">à chacun son rendez-vous.</span></h2>
   <div class="cols cols-2 duo" style="margin-top:56px">
     <div class="card"><img class="photo" src="img/home-participants.jpg" alt="Des participants qui échangent en souriant" style="height:220px"><p class="label">Pour les participants</p><h3 class="h3">Venez avec votre curiosité, repartez avec une histoire à raconter.</h3>
-      <div class="rows">{row("20 € la soirée","1 verre de votre choix offert.")}{row("20 à 40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
+      <div class="rows">{row("20 € la soirée","1 verre de votre choix offert.")}{row("40 personnes","Idéal pour faire des rencontres.")}{row("Des sujets concrets","Des échanges, jamais de cours magistral.")}</div>
       <div><a class="btn full-m" href="{CTA_URL}">{CTA_HERO}</a></div></div>
     <div class="card card--dark"><img class="photo" src="img/home-coulisses.jpg" alt="Une intervenante au micro face au public" style="height:220px"><p class="label">Pour les intervenants</p><h3 class="h3">Un métier que personne n’imagine vraiment ? Racontez&#8209;le.</h3>
-      <div class="rows">{row("Une discussion, pas un discours","Pas de slides, seulement vos anecdotes.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","20 à 40 personnes venues pour votre sujet.")}</div>
+      <div class="rows">{row("Une discussion, pas un discours","Pas de slides, seulement vos anecdotes.")}{row("Un journaliste à vos côtés","Il prépare la soirée avec vous et mène l’échange.")}{row("Un public attentif","40 personnes venues pour votre sujet.")}</div>
       <div><a class="btn btn--light full-m" href="intervenant.html">Proposer mon sujet</a></div></div>
   </div>
 </div></section>
@@ -225,7 +225,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     <div class="carousel-nav"><button class="carousel-btn" data-dir="-1" aria-label="Photo précédente">←</button><button class="carousel-btn" data-dir="1" aria-label="Photo suivante">→</button></div>
   </div>
   <div class="cols cols-3">
-    {row("Venez en solo","Pas besoin de connaître quelqu’un. À 20 ou 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
+    {row("Venez en solo","Pas besoin de connaître quelqu’un. À 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
   <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
 </div></section>
@@ -267,11 +267,11 @@ page("rencontres.html", "Rencontres — The Curious Crowd", "Les prochaines renc
 </div></section>""")
 
 # ---------- Intervenant ----------
-page("intervenant.html", "Proposer un sujet — The Curious Crowd", "Racontez votre métier devant 20 à 40 personnes, autour d’un verre.", f"""
-<section><div class="wrap stack">{head("Intervenants","Votre métier,","notre sujet du soir.","Reporter, sportive, chef, chercheur… Votre quotidien fascine ceux qui ne le vivent pas. Venez le raconter devant 20 à 40 personnes, autour d’un verre.")}
+page("intervenant.html", "Proposer un sujet — The Curious Crowd", "Racontez votre métier devant 40 personnes, autour d’un verre.", f"""
+<section><div class="wrap stack">{head("Intervenants","Votre métier,","notre sujet du soir.","Reporter, sportive, chef, chercheur… Votre quotidien fascine ceux qui ne le vivent pas. Venez le raconter devant 40 personnes, autour d’un verre.")}
 <img class="photo banner" src="img/public.jpg" alt="Rencontre en petit comité" style="margin-top:56px">
 <div class="cols cols-2" style="align-items:start">
-  <div class="card"><p class="label">Comment se déroule une soirée</p><h2 class="h3">Vous racontez, ils vous questionnent.</h2><div>{row("Une rencontre, pas un cours magistral","Votre métier, vos coulisses, vos anecdotes. Pas besoin de slides.")}{row("Des questions au fil de l’eau","Le public intervient quand il veut, dans une ambiance détendue.")}{row("Un public attentif","20 à 40 personnes, dans un bar ou un hôtel parisien.")}{row("Du clé en main","Lieu, billetterie, animation et communication : on gère tout.")}</div></div>
+  <div class="card"><p class="label">Comment se déroule une soirée</p><h2 class="h3">Vous racontez, ils vous questionnent.</h2><div>{row("Une rencontre, pas un cours magistral","Votre métier, vos coulisses, vos anecdotes. Pas besoin de slides.")}{row("Des questions au fil de l’eau","Le public intervient quand il veut, dans une ambiance détendue.")}{row("Un public attentif","40 personnes, dans un bar ou un hôtel parisien.")}{row("Du clé en main","Lieu, billetterie, animation et communication : on gère tout.")}</div></div>
   {form("Parlez-nous de votre sujet.","Nouvelle proposition d’intervenant",[field("nom","Prénom et nom","Ex. Camille Martin"),field("metier","Votre métier","Ex. reporter, autrice, DJ"),field("sujet","Le sujet que vous aimeriez raconter","Ex. Couvrir une guerre en direct"),field("email","Email","vous@exemple.fr",typ="email"),field("liens","Liens (facultatif)","Site, articles, podcast, réseaux…",req=False),field("message","Un mot de plus (facultatif)","Anecdotes, disponibilités, questions…",big=True,req=False)],"Proposer mon sujet")}
 </div></div></section>""")
 
