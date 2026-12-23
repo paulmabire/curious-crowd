@@ -38,7 +38,7 @@ INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener
 
 # Journaliste qui anime, présenté sur l'accueil. photo=None : emplacement en attente de la photo.
 ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo="equipe-yoann",
-                 bio="Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
+                 bio="Diplômé du CELSA, il a été journaliste à Europe 1, puis rédacteur en chef images à la télévision. Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
 
 # Boutons principaux : réservation s'il y a une rencontre à venir, alerte par email sinon
 CTA_URL = "rencontres.html" if EVENTS else "#inscription"
@@ -161,7 +161,7 @@ def host(p):
              else f'<div class="photo host-vide" role="img" aria-label="Photo de {p["nom"]} à venir">Photo de {p["nom"].split()[0]} à venir</div>')
     return f"""<article class="card host">{photo}<div class="stack"><p class="label">{p['role']}</p><h3 class="h3">{p['nom']}</h3><p>{p['bio']}</p></div></article>"""
 
-home_teaser = f'<section class="teaser"><div class="wrap">{alert_card()}</div></section>'
+home_teaser = f'<section class="teaser"><div class="wrap">{alert_card()}<p class="teaser-suite"><a class="link" href="rencontres.html#passees">Voir les rencontres passées →</a></p></div></section>'
 
 # ---------- Accueil ----------
 page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées par ceux qui les font",
@@ -171,7 +171,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     <div>
       <h1 class="h1">Les <span class="blue">coulisses</span> des métiers et de l’actualité, racontées par <span class="hl">ceux qui les font.</span></h1>
       <p class="lead" style="margin-top:28px">Un verre avec un reporter de guerre, un médaillé olympique ou un DJ international. Ils racontent les coulisses de leur métier, vous posez vos questions.</p>
-      <div class="ctas"><a class="btn" href="{CTA_URL}">{CTA_HERO}</a><a class="link" href="#format">Comment ça se passe →</a></div>
+      <div class="ctas"><a class="btn" href="{CTA_URL}">{CTA_HERO}</a><a class="link" href="rencontres.html">Voir toutes nos rencontres →</a></div>
     </div>
     <img class="photo" src="img/home-hero.jpg" alt="Une soirée The Curious Crowd" style="object-position:22% center">
   </div>
