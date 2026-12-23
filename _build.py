@@ -4,16 +4,23 @@ Pour ajouter un événement : compléter la liste EVENTS ci-dessous, puis relanc
 EMAIL = "paul@thecuriouscrowd.fr"
 FORM = f"https://formsubmit.co/ajax/{EMAIL}"  # 1er envoi : cliquer le lien d'activation reçu par email
 
-EVENTS = [
-    dict(day="2", month="Déc.", when="Mercredi 2 décembre · 19h45", tag="L’envers du trône",
-         title="Royales &amp; Rebelles : l’envers du trône britannique", img="evt-royales",
-         desc="Rivalités, scandales, presse people… Margaret Macdonald (Elle, Paris Match, Gala), autrice de « Royales et Rebelles », raconte combien il est difficile d’être une femme au sein de la famille royale, anecdotes à l’appui. Venez lui poser toutes vos questions !",
-         url="https://buy.stripe.com/bJe9AT8IRgjah1R3kTdnW02"),
-]
+# Exemple : dict(day="2", month="Déc.", when="Mercredi 2 décembre · 19h45", tag="…", title="…",
+#                img="evt-…", desc="…", url="https://buy.stripe.com/…")
+EVENTS = []
+
+# Teaser de la prochaine rencontre : affiché sur l'accueil et l'agenda tant que EVENTS est vide.
+# Mettre None pour le retirer.
+TEASER = dict(label="Prochaine rencontre · Janvier 2027", img="home-salle",
+              title="Dans les coulisses du cinéma, avec un producteur.",
+              desc="Comment un film naît-il, et qui décide qu’il existera ? Un producteur de cinéma vient raconter son métier et répondre à vos questions.",
+              note="Date et lieu dévoilés très bientôt.")
 
 # Rencontres passées : déplacer ici chaque soirée terminée (la plus récente en premier).
 # Les 2 premières sont visibles, les suivantes s'ouvrent avec « Voir toutes les rencontres passées ».
 PAST = [
+    dict(day="2", month="Déc.", when="Mercredi 2 décembre · 19h45", tag="L’envers du trône",
+         title="Royales &amp; Rebelles : l’envers du trône britannique", img="evt-royales",
+         desc="Rivalités, scandales, presse people… Margaret Macdonald (Elle, Paris Match, Gala), autrice de « Royales et Rebelles », a raconté combien il est difficile d’être une femme au sein de la famille royale, anecdotes à l’appui, avant de répondre à toutes les questions."),
     dict(day="11", month="Nov.", when="Mercredi 11 novembre · 19h45", tag="Grand reportage",
          title="Au cœur du conflit : récits d’une reporter", img="evt-conflit",
          desc="Dans les coulisses du reportage en terrain de guerre, avec Agathe Mahuet, reporter à France Info. Envoyée spéciale régulière à l’étranger, notamment en Ukraine et en Israël, lauréate du Grand Prix Varenne de la Radio 2024 pour un reportage en Ukraine. Elle a répondu à toutes les questions sur les difficultés du journalisme en zones de conflit."),
@@ -110,6 +117,21 @@ def form(title, subject, fields, cta):
 <div><button class="btn full-m" type="submit">{cta}</button><p class="note" style="margin-top:12px">On vous répond sous 48 h.</p></div>
 </form><div class="sent" hidden><h3 class="h3"><span class="hl">Merci !</span></h3><p>Votre message est bien parti à l’équipe. On vous répond sous 48 h.</p></div></div>"""
 
+def teaser_card(home=False):
+    if home:
+        action = '<a class="btn btn--lime" href="rencontres.html">Voir l’agenda</a>'
+    else:
+        action = f'<span>Pour connaître la date en avant-première, écrivez-nous à <a href="mailto:{EMAIL}">{EMAIL}</a></span>'
+    t = TEASER
+    return f"""<article class="next">
+  <img src="img/{t['img']}.jpg" alt="Une rencontre The Curious Crowd dans un bar parisien">
+  <div class="next-body"><p class="label">{t['label']}</p><h2 class="h3">{t['title']}</h2>
+  <p class="next-meta">{t['desc']}</p><p class="next-meta"><strong>{t['note']}</strong></p>
+  <div class="next-actions">{action}</div></div>
+</article>"""
+
+home_teaser = f'<section class="teaser"><div class="wrap">{teaser_card(home=True)}</div></section>' if TEASER and not EVENTS else ""
+
 # ---------- Accueil ----------
 page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées par ceux qui les font",
 "Rencontres en petit comité dans des bars parisiens : un intervenant, 20 à 40 participants, 1 verre offert.", f"""
@@ -124,7 +146,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   </div>
   <div class="infos"><span>1 soir de semaine</span><span>1 bar dans Paris</span><span>20 à 40 participants</span><span>20 € la soirée, 1 verre de votre choix offert</span><span>Paris</span></div>
 </div></section>
-
+{home_teaser}
 <section id="concept" style="background:var(--ciel)"><div class="wrap stack">
   <div class="cols cols-2" style="gap:48px 96px">
     <h2 class="h2">Des échanges de qualité dans des lieux qui ont du <span class="blue">caractère</span>.</h2>
@@ -200,6 +222,8 @@ def event_card(e, past=False):
 
 if EVENTS:
     upcoming = '<div class="stack" style="margin-top:56px">' + "".join(event_card(e) for e in EVENTS) + '</div>'
+elif TEASER:
+    upcoming = teaser_card()
 else:
     upcoming = '<div class="card" style="margin-top:56px"><h3 class="h3">La prochaine rencontre arrive bientôt.</h3><p>Écrivez-nous à <a href="mailto:' + EMAIL + '">' + EMAIL + '</a> pour être prévenu dès l’ouverture de la billetterie.</p></div>'
 

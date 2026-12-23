@@ -132,6 +132,10 @@ textarea{min-height:140px;resize:vertical}
 .next-link:hover{text-decoration:underline;text-underline-offset:4px}
 @media (min-width:900px){.next{grid-template-columns:420px 1fr}.next img{height:100%;min-height:340px}.next-body{padding:48px}}
 
+/* Teaser sur l'accueil */
+.teaser{padding-top:0}
+.teaser .next{margin-top:0}
+
 /* Rencontres passées */
 .empty{text-align:center;padding-top:clamp(80px,10vw,140px)}
 .empty .wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
@@ -157,6 +161,7 @@ textarea{min-height:140px;resize:vertical}
 .more-wrap{display:flex;justify-content:center;margin-top:40px}
 #past-more{margin-top:24px}
 .event--past .date .hl{background:transparent;padding:0}
+@media (min-width:900px){.event--past .photo{height:260px}}
 
 /* Carrousel photos */
 .carousel-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
