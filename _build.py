@@ -142,7 +142,7 @@ def signup_form():
 <input type="hidden" name="formulaire" value="alerte"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="alerte-email">Votre email</label>
 <div class="signup-row"><input id="alerte-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required><button class="btn btn--lime" type="submit">Prévenez-moi</button></div>
-<p class="note">Un email à l’ouverture des réservations, rien d’autre. Désinscription sur simple demande.</p>
+<p class="note">Un email de confirmation, puis un autre à l’ouverture des réservations. Rien d’autre. Désinscription sur simple demande.</p>
 </form><div class="sent" hidden><p class="h3">C’est noté !</p><p>Vous serez parmi les premières personnes prévenues. D’ici là, les coulisses sont sur Instagram.</p>{INSTA_LINK}</div></div>"""
 
 def alert_card():
