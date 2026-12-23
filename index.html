@@ -57,8 +57,8 @@
   <img src="img/home-salle.jpg" alt="Une rencontre The Curious Crowd dans un bar parisien">
   <div class="next-body"><p class="label">Prochaine rencontre · Janvier 2027</p><h2 class="h3">Dans les coulisses du cinéma, avec un producteur.</h2>
   <p class="next-meta">Comment un film naît-il, et qui décide qu’il existera ? Un producteur de cinéma vient raconter son métier et répondre à vos questions.</p><p class="next-meta"><strong>Date et lieu dévoilés très bientôt.</strong></p>
-  <div class="signup"><form action="https://formsubmit.co/ajax/paul@thecuriouscrowd.fr" method="POST">
-<input type="hidden" name="_subject" value="Nouvelle inscription : prochaines rencontres"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none">
+  <div class="signup"><form action="https://script.google.com/macros/s/AKfycbwS09kNbc72tGs-MVbpy4bOUYda1IwPV17uYvoXJTDn8V1TJLGjrEH9CiZHt6_7xk3cLg/exec" method="POST">
+<input type="hidden" name="formulaire" value="alerte"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="alerte-email">Votre email</label>
 <div class="signup-row"><input id="alerte-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required><button class="btn btn--lime" type="submit">Prévenez-moi</button></div>
 <p class="note">Un email à l’ouverture des réservations, rien d’autre. Désinscription sur simple demande.</p>
@@ -124,7 +124,7 @@
 <script>
 const b=document.querySelector('.burger'),m=document.querySelector('.menu');
 b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Envoi…';try{const r=await fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});if(!r.ok)throw 0;f.hidden=true;f.nextElementSibling.hidden=false}catch(_){btn.disabled=false;btn.textContent='Réessayer';alert('L’envoi a échoué. Écrivez-nous à paul@thecuriouscrowd.fr')}}));
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Envoi…';try{const r=await fetch(f.action,{method:'POST',body:new URLSearchParams(new FormData(f))});if(!(await r.json()).ok)throw 0;f.hidden=true;f.nextElementSibling.hidden=false}catch(_){btn.disabled=false;btn.textContent='Réessayer';alert('L’envoi a échoué. Écrivez-nous à paul@thecuriouscrowd.fr')}}));
 const mp=document.getElementById('more-past');if(mp)mp.addEventListener('click',()=>{const t=document.getElementById('past-more');t.hidden=false;mp.parentNode.hidden=true});
 document.querySelectorAll('.carousel').forEach(c=>{const t=c.querySelector('.carousel-track');c.querySelectorAll('.carousel-btn').forEach(x=>x.addEventListener('click',()=>{const w=t.querySelector('img').offsetWidth+16;const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;t.scrollBy({left:(x.dataset.dir==1&&end)?-t.scrollWidth:x.dataset.dir*w,behavior:'smooth'})}))});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.classList.remove('open');document.body.style.overflow=''}));

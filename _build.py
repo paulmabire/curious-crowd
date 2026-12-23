@@ -2,7 +2,7 @@
 Pour ajouter un événement : compléter la liste EVENTS ci-dessous, puis relancer."""
 
 EMAIL = "paul@thecuriouscrowd.fr"
-FORM = f"https://formsubmit.co/ajax/{EMAIL}"  # 1er envoi : cliquer le lien d'activation reçu par email
+FORM = "https://script.google.com/macros/s/AKfycbwS09kNbc72tGs-MVbpy4bOUYda1IwPV17uYvoXJTDn8V1TJLGjrEH9CiZHt6_7xk3cLg/exec"  # script Google : range chaque réponse dans le tableur privé de Paul
 
 # Exemple : dict(day="2", month="Déc.", when="Mercredi 2 décembre · 19h45", tag="…", title="…",
 #                img="evt-…", desc="…", url="https://buy.stripe.com/…")
@@ -108,7 +108,7 @@ def page(file, title, desc, body):
 <script>
 const b=document.querySelector('.burger'),m=document.querySelector('.menu');
 b.addEventListener('click',()=>{{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}});
-document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Envoi…';try{{const r=await fetch(f.action,{{method:'POST',headers:{{Accept:'application/json'}},body:new FormData(f)}});if(!r.ok)throw 0;f.hidden=true;f.nextElementSibling.hidden=false}}catch(_){{btn.disabled=false;btn.textContent='Réessayer';alert('L’envoi a échoué. Écrivez-nous à {EMAIL}')}}}}));
+document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Envoi…';try{{const r=await fetch(f.action,{{method:'POST',body:new URLSearchParams(new FormData(f))}});if(!(await r.json()).ok)throw 0;f.hidden=true;f.nextElementSibling.hidden=false}}catch(_){{btn.disabled=false;btn.textContent='Réessayer';alert('L’envoi a échoué. Écrivez-nous à {EMAIL}')}}}}));
 const mp=document.getElementById('more-past');if(mp)mp.addEventListener('click',()=>{{const t=document.getElementById('past-more');t.hidden=false;mp.parentNode.hidden=true}});
 document.querySelectorAll('.carousel').forEach(c=>{{const t=c.querySelector('.carousel-track');c.querySelectorAll('.carousel-btn').forEach(x=>x.addEventListener('click',()=>{{const w=t.querySelector('img').offsetWidth+16;const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;t.scrollBy({{left:(x.dataset.dir==1&&end)?-t.scrollWidth:x.dataset.dir*w,behavior:'smooth'}})}}))}});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{{m.classList.remove('open');document.body.style.overflow=''}}));
@@ -128,18 +128,18 @@ def field(name, label, ph, big=False, req=True, typ="text"):
     tag = f'<textarea name="{name}" placeholder="{ph}"{r}></textarea>' if big else f'<input type="{typ}" name="{name}" placeholder="{ph}"{r}>'
     return f'<label>{label}{tag}</label>'
 
-def form(title, subject, fields, cta):
+def form(title, kind, fields, cta):
     return f"""<div class="card"><p class="label">Formulaire</p><h2 class="h3">{title}</h2>
 <form action="{FORM}" method="POST">
-<input type="hidden" name="_subject" value="{subject}"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none">
+<input type="hidden" name="formulaire" value="{kind}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 {''.join(fields)}
 <div><button class="btn full-m" type="submit">{cta}</button><p class="note" style="margin-top:12px">On vous répond sous 48 h.</p></div>
 </form><div class="sent" hidden><h3 class="h3"><span class="hl">Merci !</span></h3><p>Votre message est bien parti à l’équipe. On vous répond sous 48 h.</p></div></div>"""
 
 def signup_form():
-    """Alerte par email : chaque adresse arrive sur EMAIL via FormSubmit."""
+    """Alerte par email : chaque adresse est rangée dans le tableur Google, avec un avis sur EMAIL."""
     return f"""<div class="signup"><form action="{FORM}" method="POST">
-<input type="hidden" name="_subject" value="Nouvelle inscription : prochaines rencontres"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="text" name="_honey" style="display:none">
+<input type="hidden" name="formulaire" value="alerte"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="alerte-email">Votre email</label>
 <div class="signup-row"><input id="alerte-email" type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required><button class="btn btn--lime" type="submit">Prévenez-moi</button></div>
 <p class="note">Un email à l’ouverture des réservations, rien d’autre. Désinscription sur simple demande.</p>
@@ -269,7 +269,7 @@ page("intervenant.html", "Proposer un sujet — The Curious Crowd", "Racontez vo
 <img class="photo banner" src="img/public.jpg" alt="Rencontre en petit comité" style="margin-top:56px">
 <div class="cols cols-2" style="align-items:start">
   <div class="card"><p class="label">Comment se déroule une soirée</p><h2 class="h3">Vous racontez, ils vous questionnent.</h2><div>{row("Une rencontre, pas un cours magistral","Votre métier, vos coulisses, vos anecdotes. Pas besoin de slides.")}{row("Des questions au fil de l’eau","Le public intervient quand il veut, dans une ambiance détendue.")}{row("Un public attentif","40 personnes, dans un bar ou un hôtel parisien.")}{row("Du clé en main","Lieu, billetterie, animation et communication : on gère tout.")}</div></div>
-  {form("Parlez-nous de votre sujet.","Nouvelle proposition d’intervenant",[field("nom","Prénom et nom","Ex. Camille Martin"),field("metier","Votre métier","Ex. reporter, autrice, DJ"),field("sujet","Le sujet que vous aimeriez raconter","Ex. Couvrir une guerre en direct"),field("email","Email","vous@exemple.fr",typ="email"),field("liens","Liens (facultatif)","Site, articles, podcast, réseaux…",req=False),field("message","Un mot de plus (facultatif)","Anecdotes, disponibilités, questions…",big=True,req=False)],"Proposer mon sujet")}
+  {form("Parlez-nous de votre sujet.","sujet",[field("nom","Prénom et nom","Ex. Camille Martin"),field("metier","Votre métier","Ex. reporter, autrice, DJ"),field("sujet","Le sujet que vous aimeriez raconter","Ex. Couvrir une guerre en direct"),field("email","Email","vous@exemple.fr",typ="email"),field("liens","Liens (facultatif)","Site, articles, podcast, réseaux…",req=False),field("message","Un mot de plus (facultatif)","Anecdotes, disponibilités, questions…",big=True,req=False)],"Proposer mon sujet")}
 </div></div></section>""")
 
 # ---------- Merci (paiement) & merci (formulaire) ----------
@@ -284,7 +284,7 @@ legal = "".join(f'<h3 style="font-size:20px;margin-top:8px">{h}</h3><p>{t}</p>' 
  ("Éditeur", f"The Curious Crowd — [forme juridique, capital, SIRET], [adresse], Paris. Directeur de la publication : [nom]. Contact : {EMAIL}"),
  ("Hébergement", "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."),
  ("Paiements", "Les paiements sont traités de façon sécurisée par Stripe. Aucune donnée bancaire n’est conservée par The Curious Crowd."),
- ("Données personnelles", "Les données collectées via les formulaires servent uniquement à vous recontacter. Vous pouvez demander leur suppression à tout moment par email.")])
+ ("Données personnelles", "Les données collectées via les formulaires sont enregistrées dans un tableur Google privé et servent uniquement à vous recontacter. Vous pouvez demander leur suppression à tout moment par email.")])
 page("mentions-legales.html", "Mentions légales — The Curious Crowd", "Mentions légales du site The Curious Crowd.", f"""
 <section><div class="wrap stack">{head("Informations","","Mentions légales.")}
 <img class="photo banner" src="img/bar-briques.jpg" alt="" style="margin-top:56px;object-position:center 40%">
