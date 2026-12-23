@@ -107,9 +107,7 @@ textarea{min-height:140px;resize:vertical}
 /* Bandeau photo de page */
 .banner{aspect-ratio:1280/380;min-height:220px;border-radius:var(--r-card)}
 
-/* Contact & footer */
-.contact{background:var(--noir);color:#fff}
-.contact .orb{background:var(--bleu)}
+/* Footer */
 .footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:36px;padding-bottom:36px}
 .footer small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
 .footer a{text-decoration:none}

@@ -101,6 +101,7 @@ def page(file, title, desc, body):
   <div class="wrap">
     <a class="logo" href="index.html">The <b>Curious</b> Crowd</a>
     {INSTA_LINK}
+    <a class="link--muted" href="mailto:{EMAIL}">{EMAIL}</a>
     <small>© 2026 The Curious Crowd · Rencontres en petit comité · Paris · <a href="mentions-legales.html">Mentions légales</a></small>
   </div>
 </footer>
@@ -227,11 +228,6 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
     {row("Venez en solo","Pas besoin de connaître quelqu’un. À 20 ou 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
   <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
-</div></section>
-
-<section class="contact"><div class="orb" style="width:400px;height:400px;right:-120px;top:-80px;opacity:.6"></div><div class="wrap">
-  <h2 class="h1" style="max-width:860px">Rencontrons-nous vite.</h2>
-  <div class="ctas"><a class="btn btn--light" href="mailto:{EMAIL}">Écrire à l’équipe</a><a class="link" style="font-size:20px;text-decoration:none" href="mailto:{EMAIL}">{EMAIL}</a></div>
 </div></section>
 """)
 
