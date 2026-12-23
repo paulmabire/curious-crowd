@@ -33,7 +33,8 @@ import hashlib
 CSS_V = hashlib.md5(open("style.css","rb").read()).hexdigest()[:8]
 
 INSTAGRAM = "https://www.instagram.com/thecuriouscrowd_paris/"
-INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@thecuriouscrowd_paris</a>'
+INSTA_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>'
+INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}@thecuriouscrowd_paris</a>'
 
 # Journaliste qui anime, présenté sur l'accueil. photo=None : emplacement en attente de la photo.
 ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo="equipe-yoann",
@@ -225,7 +226,7 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
   <div class="cols cols-3">
     {row("Venez en solo","Pas besoin de connaître quelqu’un. À 20 ou 40 dans un bar, on se parle vite.")}{row("Posez la question qui vous brûle","Vous intervenez quand vous voulez, au micro ou au comptoir.")}{row("Repartez avec une histoire","De celles qu’on raconte encore au dîner du week-end.")}
   </div>
-  <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Suivre sur Instagram</a></div>
+  <div class="follow"><p class="h3">Les coulisses de nos soirées, en photos et en extraits.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
 </div></section>
 
 <section class="contact"><div class="orb" style="width:400px;height:400px;right:-120px;top:-80px;opacity:.6"></div><div class="wrap">
@@ -283,7 +284,7 @@ page("merci.html", "Réservation confirmée — The Curious Crowd", "Merci pour 
 <section><div class="wrap stack">{head("Réservation confirmée","C’est","réservé !","Merci ! Votre reçu vous a été envoyé par email. On a hâte de vous voir.")}
 <img class="photo banner" src="img/rires.jpg" alt="" style="margin-top:56px">
 <div class="card"><p class="label">Votre soirée</p><h2 class="h3">À très vite, autour d’un verre.</h2><div>{row("Le lieu et l’horaire","Nous vous les rappelons par email la veille.")}{row("Votre billet","20 € · 1 verre de votre choix offert")}{row("D’ici là","Suivez les coulisses de la préparation sur Instagram.")}</div>
-<div class="ctas" style="margin-top:0"><a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Suivre sur Instagram</a><a class="link" href="rencontres.html">Voir les rencontres</a></div></div>
+<div class="ctas" style="margin-top:0"><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a><a class="link" href="rencontres.html">Voir les rencontres</a></div></div>
 </div></section>""")
 # ---------- Mentions légales ----------
 legal = "".join(f'<h3 style="font-size:20px;margin-top:8px">{h}</h3><p>{t}</p>' for h, t in [
