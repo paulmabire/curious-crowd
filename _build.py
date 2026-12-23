@@ -110,7 +110,6 @@ const b=document.querySelector('.burger'),m=document.querySelector('.menu');
 b.addEventListener('click',()=>{{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''}});
 document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',async e=>{{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Envoi…';try{{const r=await fetch(f.action,{{method:'POST',body:new URLSearchParams(new FormData(f))}});if(!(await r.json()).ok)throw 0;f.hidden=true;f.nextElementSibling.hidden=false}}catch(_){{btn.disabled=false;btn.textContent='Réessayer';alert('L’envoi a échoué. Écrivez-nous à {EMAIL}')}}}}));
 const mp=document.getElementById('more-past');if(mp)mp.addEventListener('click',()=>{{const t=document.getElementById('past-more');t.hidden=false;mp.parentNode.hidden=true}});
-document.querySelectorAll('.carousel').forEach(c=>{{const t=c.querySelector('.carousel-track');c.querySelectorAll('.carousel-btn').forEach(x=>x.addEventListener('click',()=>{{const w=t.querySelector('img').offsetWidth+16;const end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;t.scrollBy({{left:(x.dataset.dir==1&&end)?-t.scrollWidth:x.dataset.dir*w,behavior:'smooth'}})}}))}});
 m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{{m.classList.remove('open');document.body.style.overflow=''}}));
 </script>
 </body>
@@ -216,11 +215,6 @@ page("index.html", "The Curious Crowd — Les coulisses des métiers, racontées
 </div></section>
 
 <section><div class="wrap">
-  <h2 class="h2">On vient pour le sujet, on reste <span class="hl">pour la discussion.</span></h2>
-  <div class="carousel" style="margin-top:56px">
-    <div class="carousel-track"><img class="photo" src="img/carrousel-1.jpg" alt="Le public écoute l’intervenante" loading="lazy"><img class="photo" src="img/carrousel-2.jpg" alt="Des participants discutent après la rencontre" loading="lazy"><img class="photo" src="img/carrousel-3.jpg" alt="Un habitué à quatre pattes" loading="lazy"><img class="photo" src="img/carrousel-4.jpg" alt="Des participants qui échangent en souriant" loading="lazy"><img class="photo" src="img/carrousel-5.jpg" alt="Un verre entre participants" loading="lazy"><img class="photo" src="img/carrousel-6.jpg" alt="La salle pleine pendant la rencontre" loading="lazy"></div>
-    <div class="carousel-nav"><button class="carousel-btn" data-dir="-1" aria-label="Photo précédente">←</button><button class="carousel-btn" data-dir="1" aria-label="Photo suivante">→</button></div>
-  </div>
   <div class="follow">
     <div class="follow-texte"><p class="label">@thecuriouscrowd_paris</p><p class="h2">La soirée continue sur Instagram.</p><p>Les visages, les meilleurs extraits et l’annonce de la prochaine rencontre.</p><a class="btn btn--icone" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTA_ICON}Suivre sur Instagram</a></div>
     <a class="follow-photos" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="img/evt-conflit.jpg" alt="" loading="lazy"><img src="img/home-installation.jpg" alt="" loading="lazy"><img src="img/evt-royales.jpg" alt="" loading="lazy"></a>

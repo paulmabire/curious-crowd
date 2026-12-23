@@ -162,13 +162,6 @@ textarea{min-height:140px;resize:vertical}
 @media (min-width:900px){.event--past .photo{height:260px}}
 
 /* Carrousel photos */
-.carousel-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.carousel-track::-webkit-scrollbar{display:none}
-.carousel-track .photo{flex:0 0 82%;min-width:0;height:300px;scroll-snap-align:start}
-@media (min-width:900px){.carousel-track .photo{flex-basis:calc((100% - 32px)/3);height:340px}}
-.carousel-nav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-.carousel-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:#fff;color:var(--encre);font-size:18px;cursor:pointer;transition:background .15s}
-.carousel-btn:hover{background:var(--lime)}
 @media (max-width:899px){.hide-m{display:none}}
 
 /* Alerte par email (dans la carte sombre) */
@@ -186,7 +179,7 @@ textarea{min-height:140px;resize:vertical}
 .insta:hover{text-decoration:underline;text-underline-offset:4px}
 .btn--icone{gap:10px}
 .menu .insta{margin-top:16px}
-.follow{display:grid;gap:40px;align-items:center;margin-top:clamp(56px,7vw,96px);padding:clamp(32px,5vw,64px) clamp(24px,5vw,64px);background:var(--ciel);border-radius:var(--r-card);overflow:hidden}
+.follow{display:grid;gap:40px;align-items:center;padding:clamp(32px,5vw,64px) clamp(24px,5vw,64px);background:var(--ciel);border-radius:var(--r-card);overflow:hidden}
 .follow-texte{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .follow-texte p:not([class]){max-width:400px}
 .follow-texte .label{text-transform:none;letter-spacing:0;font-size:14px}
