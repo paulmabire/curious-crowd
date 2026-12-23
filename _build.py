@@ -36,7 +36,7 @@ INSTAGRAM = "https://www.instagram.com/thecuriouscrowd_paris/"
 INSTA_LINK = f'<a class="insta" href="{INSTAGRAM}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@thecuriouscrowd_paris</a>'
 
 # Équipe, affichée sur l'accueil. photo=None : emplacement en attente de la photo.
-ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo=None,
+ANIMATEUR = dict(nom="Yoann Crenn", role="Journaliste, anime les rencontres", photo="equipe-yoann",
                  bio="Il prépare chaque rencontre avec l’intervenant, mène la discussion et s’assure que vos questions trouvent leur réponse.")
 EQUIPE = [
     dict(nom="Robin Carel", role="Contenu", photo="equipe-robin",
